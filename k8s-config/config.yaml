@@ -14,7 +14,8 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/emailservice
+        #image: gcr.io/google-samples/microservices-demo/emailservice
+        image: gcr.io/google-samples/microservices-demo/emailservice@sha256:86cfe447a4a12770fceb64b2157af9b203b4d99bc03ad27fb26628577cba51a1
         ports:
         - containerPort: 8080
         env:
@@ -50,7 +51,8 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/recommendationservice
+        #image: gcr.io/google-samples/microservices-demo/recommendationservice
+        image: gcr.io/google-samples/microservices-demo/recommendationservice@sha256:a98960bf29d74fa3da54762321f2b058c1ac9dabe07ade815d15dbbcecec7b60
         ports:
         - containerPort: 8080
         env:
@@ -88,12 +90,18 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/paymentservice
+        #image: gcr.io/google-samples/microservices-demo/paymentservice
+        image: gcr.io/google-samples/microservices-demo/paymentservice@sha256:64df556b6fb98e258e7e51f06ac0780564c34b021cc2749aa65b2eae6c9fd6ae
+        #image: gcr.io/google-samples/microservices-demo/paymentservice@sha256:3c0d0ffde6f2dd0ef212051f20f20c54d92191c6f0b7053a4a22248c81f4e291
         ports:
         - containerPort: 50051
         env:
         - name: PORT
           value: "50051"
+        - name: DISABLE_PROFILER
+          value: "true"
+        - name: DISABLE_TRACING
+          value: "true"
 ---
 apiVersion: v1
 kind: Service
@@ -124,7 +132,8 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/productcatalogservice
+        #image: gcr.io/google-samples/microservices-demo/productcatalogservice
+        image: gcr.io/google-samples/microservices-demo/productcatalogservice@sha256:1ad7e6cd79d20e33dc5eed61c80f9cac3e6cf7e31f449902c5fdffe4066166a1
         ports:
         - containerPort: 3550
         env:
@@ -196,7 +205,8 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/shippingservice
+        #image: gcr.io/google-samples/microservices-demo/shippingservice
+        image: gcr.io/google-samples/microservices-demo/shippingservice@sha256:1c02a99f7181dfef0f80a2f03281e9efd38987ea79ae718c6bddd006016b239b
         ports:
         - containerPort: 50051
         env:
@@ -232,7 +242,8 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/adservice
+        #image: gcr.io/google-samples/microservices-demo/adservice
+        image: gcr.io/google-samples/microservices-demo/adservice@sha256:4780e3e9dacc787ebf1e338f2cb989823f92b2cf7ab9935d554bd9d0a687e444
         ports:
         - containerPort: 9555
         env:
@@ -268,7 +279,8 @@ spec:
     spec:
       containers:
       - name: server
-        image: gcr.io/google-samples/microservices-demo/cartservice
+        #image: gcr.io/google-samples/microservices-demo/cartservice
+        image: gcr.io/google-samples/microservices-demo/cartservice@sha256:d1fa1f7f0978fb5e37241c64230fb3287b22f7771ae4a7c1f542adcd4103abc7
         ports:
         - containerPort: 7070
         env:
@@ -304,7 +316,8 @@ spec:
     spec:
       containers:
         - name: server
-          image: gcr.io/google-samples/microservices-demo/checkoutservice
+          #image: gcr.io/google-samples/microservices-demo/checkoutservice
+          image: gcr.io/google-samples/microservices-demo/checkoutservice@sha256:0f70f900518ab277aff8324c05b609791ef04119e57c0fcb61756c391b8f809e
           ports:
           - containerPort: 5050
           env:
@@ -352,7 +365,8 @@ spec:
     spec:
       containers:
         - name: server
-          image: gcr.io/google-samples/microservices-demo/frontend
+          #image: gcr.io/google-samples/microservices-demo/frontend
+          image: gcr.io/google-samples/microservices-demo/frontend@sha256:25a61a274264640e3449f8799b2d3be87a91e3df2367e4edbed608c6e01821da
           ports:
           - containerPort: 8080
           env:
@@ -372,6 +386,16 @@ spec:
             value: "checkoutservice:5050"
           - name: AD_SERVICE_ADDR
             value: "adservice:9555"
+             # 👇 Fix crash: add this missing environment variable
+          - name: SHOPPING_ASSISTANT_SERVICE_ADDR
+            value: "none"
+            # 👇 Disable tracing & profiling for local/Minikube
+          - name: DISABLE_PROFILER
+            value: "true"
+          - name: DISABLE_TRACING
+            value: "true"
+
+
 ---
 apiVersion: v1
 kind: Service
